@@ -173,3 +173,54 @@ The next `dotnet run` applies it automatically in Development.
 
 * **API job:** restore, build (Release), run the xUnit tests.
 * **Client job:** `npm ci`, run the Angular tests, production build.
+
+---
+
+## Workflow
+
+Every change takes the same path: **branch → PR → CI → merge → tag**. Tagging
+happens only when there is a release.
+
+1. **Branch** from an up-to-date `main`, named after the issue:
+
+   ```bash
+   git switch main
+   git pull
+   git switch -c 6-ingredient-read-endpoints
+   ```
+
+2. **PR.** Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md), push the
+   branch, and open a pull request into `main`. The template in
+   `.github/pull_request_template.md` fills in the description. Writing
+   `Closes #6` there closes the issue when the PR merges.
+3. **CI** builds and tests the API and the client. Fix a red check by pushing
+   more commits to the same branch; CI runs again.
+4. **Merge** once CI is green and the diff has been reviewed, then delete the branch.
+5. **Tag** when a milestone is finished (see below).
+
+### Versions
+
+Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+Before 1.0, a new set of features bumps MINOR and a fix bumps PATCH. From 1.0 on,
+a breaking change bumps MAJOR.
+
+| Tag | When |
+|-----|------|
+| `v0.0.1` | Scaffold and .NET 11 roll-forward |
+| `v0.1.0` | End of Week 1: pantry and expiry |
+| `v0.2.0` | End of Week 2: the demo |
+| `v1.0.0` | After the v1 milestone |
+
+### Making a release
+
+1. In a PR, rename `Unreleased` in `CHANGELOG.md` to the version and date, such as
+   `[0.1.0] - YYYY-MM-DD`. Add a new empty `Unreleased` section above it, and
+   update the links at the bottom of the file.
+2. Once that PR is merged, tag the commit on `main` and push the tag:
+
+   ```bash
+   git switch main
+   git pull
+   git tag -a v0.1.0 -m "v0.1.0"
+   git push origin v0.1.0
+   ```
