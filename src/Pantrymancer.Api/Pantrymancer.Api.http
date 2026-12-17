@@ -1,0 +1,7 @@
+# Quick manual requests for the API. Open in VS / VS Code (REST Client) / Rider and click "Send Request".
+@Api = http://localhost:5080
+
+GET {{Api}}/api/health
+Accept: application/json
+
+###

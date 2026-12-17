@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  padding: 2rem 1rem;
+}
+
+.card {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+}
+
+.checks li {
+  padding: 0.4rem 0;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #bbb;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.ok .dot {
+  background: #2e9e4f;
+}
+
+.bad .dot {
+  background: #d23c3c;
+}
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.25rem 1.5rem 0.25rem 0;
+}
+
+.muted {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #888;
+  background: #f5f5f5;
+  cursor: pointer;
+}
