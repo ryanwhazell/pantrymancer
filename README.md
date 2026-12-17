@@ -17,10 +17,15 @@ Pantrymancer tells you which dishes you can make, including sub-dishes
 
 | Tool | Version | Check with |
 |------|---------|------------|
-| .NET SDK | 10.0.x | `dotnet --version` |
+| .NET SDK | 10.0.x or newer (11 works too) | `dotnet --version` |
 | Node.js | 22.22+ (or 24.15+) | `node -v` |
 
 No database server is needed: SQLite is a single file that is created for you.
+
+The projects target .NET 10 (LTS). If you only have a newer SDK installed (say .NET 11),
+that's fine: `global.json` lets a newer SDK build the code, and `Directory.Build.props`
+sets `RollForward=Major` so the API and tests run on the newer runtime when the .NET 10
+runtime isn't installed.
 
 ### 1. Start the API (terminal 1)
 

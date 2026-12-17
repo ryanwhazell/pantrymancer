@@ -1,0 +1,13 @@
+<!--
+  Settings shared by every project in the solution (MSBuild picks this file up automatically).
+-->
+<Project>
+  <PropertyGroup>
+    <!--
+      The projects target .NET 10 (LTS). RollForward=Major means: run on the .NET 10
+      runtime if it's installed, otherwise use the next newer major version (e.g. .NET 11).
+      That way a machine with only a newer SDK/runtime can still run the API and tests.
+    -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>
