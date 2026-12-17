@@ -13,4 +13,3 @@ Closes #
 - [ ] CHANGELOG updated under `Unreleased` (or not needed, because: )
 - [ ] Tests pass locally
 - [ ] README updated if setup, architecture or the data model changed
-- [ ] I have read the whole diff and can explain it

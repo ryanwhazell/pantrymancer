@@ -1,1 +1,21 @@
-<router-outlet />
+<header>
+  <span class="brand">Pantrymancer</span>
+  <nav aria-label="Main">
+    @for (link of navLinks; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{
+        link.label
+      }}</a>
+    }
+  </nav>
+</header>
+
+@if (apiError.message(); as message) {
+  <div class="api-error" role="alert">
+    <span>{{ message }}</span>
+    <button type="button" (click)="apiError.clear()">Dismiss</button>
+  </div>
+}
+
+<main>
+  <router-outlet />
+</main>
