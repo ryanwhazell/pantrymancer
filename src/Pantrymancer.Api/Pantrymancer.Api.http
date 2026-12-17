@@ -5,3 +5,13 @@ GET {{Api}}/api/health
 Accept: application/json
 
 ###
+
+GET {{Api}}/api/ingredients?search=tomato&category=Produce
+Accept: application/json
+
+###
+
+GET {{Api}}/api/ingredients/1
+Accept: application/json
+
+###

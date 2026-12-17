@@ -15,6 +15,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
   make, Dishes and Catalog. Unknown URLs open Pantry. (#4)
 - Error banner that appears when the API can't be reached or fails. (#4)
 - API explorer (Scalar) at `/scalar` in Development. (#5)
+- `GET /api/ingredients`, with optional `search` and `category` filters, and
+  `GET /api/ingredients/{id}`. (#6)
 
 ### Changed
 

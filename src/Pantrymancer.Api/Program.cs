@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Pantrymancer.Api.Services;
 using Pantrymancer.Infrastructure;
@@ -10,7 +11,12 @@ var builder = WebApplication.CreateBuilder(args);
 // 1. Register services with the dependency injection (DI) container.
 //    Anything registered here can be requested via a constructor parameter.
 // ---------------------------------------------------------------------------
-builder.Services.AddControllers();
+// Send enums as text ("Produce") instead of numbers (1). Controllers and the OpenAPI
+// document read separate JSON settings, so both need the converter.
+builder.Services.AddControllers().AddJsonOptions(options =>
+    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi(); // OpenAPI document at /openapi/v1.json (Development only, see below)
 builder.Services.AddProblemDetails(); // one JSON format for every error (RFC 9457)
 
@@ -19,10 +25,11 @@ builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.Co
 
 // Lifetimes:
 //  - Singleton: one instance for the whole app (TimeProvider is stateless).
-//  - Scoped:    one instance per HTTP request. HealthService is scoped because
-//               it uses the DbContext, which is itself scoped.
+//  - Scoped:    one instance per HTTP request. These services are scoped because
+//               they use the DbContext, which is itself scoped.
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IHealthService, HealthService>();
+builder.Services.AddScoped<IIngredientService, IngredientService>();
 
 var app = builder.Build();
 
