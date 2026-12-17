@@ -1,10 +1,21 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ApiErrorService } from './core/api-error.service';
 
-/** Root component: just a shell that renders whichever page the router picks. */
+/** Root component: the nav and error banner, around whichever page the router picks. */
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  protected readonly apiError = inject(ApiErrorService);
+
+  protected readonly navLinks = [
+    { path: '/pantry', label: 'Pantry' },
+    { path: '/what-can-i-make', label: 'What can I make' },
+    { path: '/dishes', label: 'Dishes' },
+    { path: '/catalog', label: 'Catalog' },
+  ];
+}

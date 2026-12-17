@@ -11,6 +11,13 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - This changelog, a pull request template, and workflow and versioning notes in
   the README. (#3)
+- App shell with top navigation and placeholder pages for Pantry, What can I
+  make, Dishes and Catalog. Unknown URLs open Pantry. (#4)
+- Error banner that appears when the API can't be reached or fails. (#4)
+
+### Changed
+
+- The stack-check page moved from `/` to `/status`. (#4)
 
 ## [0.0.1] - 2026-12-17
 

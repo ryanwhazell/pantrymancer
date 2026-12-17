@@ -48,10 +48,12 @@ npm install      # first time only
 npm start        # same as: ng serve
 ```
 
-Open **http://localhost:4200**. You should see three green dots: Angular, the
+Open **http://localhost:4200/status**. You should see three green dots: Angular, the
 .NET API, and the database, plus row counts from the seeded tables.
 
 ![Stack check page](docs/stack-check.png)
+
+The app itself starts at **http://localhost:4200**, which opens the Pantry page.
 
 ### 3. Run the tests
 
