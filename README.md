@@ -40,6 +40,9 @@ project and fills it with starter data.
 
 Quick check: open http://localhost:5080/api/health in a browser.
 
+To browse the endpoints and send test requests, open the API explorer at
+**http://localhost:5080/scalar** (Development only).
+
 ### 2. Start the Angular app (terminal 2)
 
 ```bash
@@ -81,6 +84,20 @@ Browser ──> Angular dev server (:4200) ──/api/*──> ASP.NET Core API 
 * **Request flow for the health check:**
   `HealthCheck` component → Angular `HealthService` → `GET /api/health` →
   `HealthController` → `IHealthService` (`HealthService`) → `PantrymancerDbContext` → SQLite.
+
+### API errors
+
+Every error from the API is [ProblemDetails](https://www.rfc-editor.org/rfc/rfc9457)
+JSON, so the client can handle them all the same way:
+
+| Status | When | Body |
+|--------|------|------|
+| 400 | Invalid input | `errors` lists the messages for each field |
+| 404 | Unknown URL | `title` and `status` |
+| 500 | Unhandled exception | Generic message. The details go to the API's log, never to the client. |
+
+Validation comes from `[ApiController]` plus attributes such as `[Required]` on
+the request type. The rest is set up in `src/Pantrymancer.Api/Program.cs`.
 
 ### Solution layout
 

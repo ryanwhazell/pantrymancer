@@ -14,10 +14,13 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - App shell with top navigation and placeholder pages for Pantry, What can I
   make, Dishes and Catalog. Unknown URLs open Pantry. (#4)
 - Error banner that appears when the API can't be reached or fails. (#4)
+- API explorer (Scalar) at `/scalar` in Development. (#5)
 
 ### Changed
 
 - The stack-check page moved from `/` to `/status`. (#4)
+- API errors are returned as ProblemDetails JSON, and unhandled exceptions no
+  longer expose stack traces, even in Development. (#5)
 
 ## [0.0.1] - 2026-12-17
 

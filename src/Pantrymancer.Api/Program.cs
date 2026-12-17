@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Pantrymancer.Api.Services;
 using Pantrymancer.Infrastructure;
 using Pantrymancer.Infrastructure.Persistence;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 // ---------------------------------------------------------------------------
 builder.Services.AddControllers();
 builder.Services.AddOpenApi(); // OpenAPI document at /openapi/v1.json (Development only, see below)
+builder.Services.AddProblemDetails(); // one JSON format for every error (RFC 9457)
 
 // Database (EF Core + SQLite). Lives in the Infrastructure project.
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
@@ -39,9 +41,15 @@ if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 // ---------------------------------------------------------------------------
 // 3. Configure the HTTP request pipeline (middleware runs in this order).
 // ---------------------------------------------------------------------------
+
+// Errors. These come first so they cover everything after them.
+app.UseExceptionHandler(); // crash: log the details, send the client a plain 500
+app.UseStatusCodePages();  // error with an empty body (e.g. unknown URL): add ProblemDetails
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference(); // API explorer at /scalar, built from the OpenAPI document
 }
 
 app.UseAuthorization(); // no auth yet; placeholder for ASP.NET Identity + JWT later
