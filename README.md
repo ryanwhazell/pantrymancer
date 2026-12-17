@@ -6,8 +6,8 @@ Pantrymancer tells you which dishes you can make, including sub-dishes
 
 **Stack:** ASP.NET Core Web API on .NET 10 (LTS) · EF Core 10 · SQLite · Angular 22 · GitHub Actions CI
 
-> Status: scaffold. The data model, database, and a stack-check page are in place.
-> Feature endpoints (catalog, pantry, dishes, matcher) come next.
+> Status: early build. The data model, app shell and read-only ingredient catalog
+> API are in place. Catalog editing, pantry, dishes and the matcher come next.
 
 ---
 
@@ -85,6 +85,14 @@ Browser ──> Angular dev server (:4200) ──/api/*──> ASP.NET Core API 
   `HealthCheck` component → Angular `HealthService` → `GET /api/health` →
   `HealthController` → `IHealthService` (`HealthService`) → `PantrymancerDbContext` → SQLite.
 
+### API endpoints
+
+| Request | Returns |
+|---------|---------|
+| `GET /api/health` | API and database status |
+| `GET /api/ingredients?search=&category=` | Ingredients sorted by name. Both filters are optional. |
+| `GET /api/ingredients/{id}` | One ingredient, or 404 |
+
 ### API errors
 
 Every error from the API is [ProblemDetails](https://www.rfc-editor.org/rfc/rfc9457)
@@ -93,7 +101,7 @@ JSON, so the client can handle them all the same way:
 | Status | When | Body |
 |--------|------|------|
 | 400 | Invalid input | `errors` lists the messages for each field |
-| 404 | Unknown URL | `title` and `status` |
+| 404 | Unknown URL or id | `title` and `status` |
 | 500 | Unhandled exception | Generic message. The details go to the API's log, never to the client. |
 
 Validation comes from `[ApiController]` plus attributes such as `[Required]` on
