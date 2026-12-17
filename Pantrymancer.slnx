@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pantrymancer.Api/Pantrymancer.Api.csproj" />
+    <Project Path="src/Pantrymancer.Domain/Pantrymancer.Domain.csproj" />
+    <Project Path="src/Pantrymancer.Infrastructure/Pantrymancer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pantrymancer.Tests/Pantrymancer.Tests.csproj" />
+  </Folder>
+</Solution>

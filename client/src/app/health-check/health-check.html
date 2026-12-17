@@ -1,0 +1,49 @@
+<section class="card">
+  <h1>Pantrymancer stack check</h1>
+
+  <ul class="checks">
+    <li class="ok">
+      <span class="dot"></span>
+      <strong>Angular</strong> {{ angularVersion }} is rendering this page
+    </li>
+
+    @if (health(); as h) {
+      <li class="ok">
+        <span class="dot"></span>
+        <strong>ASP.NET Core API</strong> responded on {{ h.dotnetVersion }}
+        ({{ h.environment }}) at {{ h.serverTimeUtc | date: 'medium' }}
+      </li>
+      <li [class.ok]="h.database.canConnect" [class.bad]="!h.database.canConnect">
+        <span class="dot"></span>
+        <strong>Database</strong>
+        @if (h.database.canConnect) {
+          connected via {{ h.database.provider }}
+        } @else {
+          not reachable: {{ h.database.error }}
+        }
+      </li>
+    } @else if (error()) {
+      <li class="bad"><span class="dot"></span>{{ error() }}</li>
+    } @else {
+      <li><span class="dot"></span>Calling the API...</li>
+    }
+  </ul>
+
+  @if (health()?.database?.counts; as counts) {
+    <h2>Rows in the database</h2>
+    <table>
+      <tbody>
+        <tr><th>Cuisines</th><td>{{ counts.cuisines }}</td></tr>
+        <tr><th>Ingredients</th><td>{{ counts.ingredients }}</td></tr>
+        <tr><th>Dishes</th><td>{{ counts.dishes }}</td></tr>
+        <tr><th>Dish components</th><td>{{ counts.dishComponents }}</td></tr>
+        <tr><th>Pantry items</th><td>{{ counts.pantryItems }}</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Migrations applied: {{ health()?.database?.appliedMigrations?.join(', ') }}</p>
+  }
+
+  <button type="button" (click)="refresh()" [disabled]="loading()">
+    {{ loading() ? 'Checking...' : 'Check again' }}
+  </button>
+</section>
